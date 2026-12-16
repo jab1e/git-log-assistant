@@ -43,6 +43,18 @@ Opsi: `--workspace` (default workspace OpenCode), `--scope` (batasi git ke subfo
 
 Model 3B kadang bertele-tele dan usulan commit-nya bisa meleset; posisinya generator draft untuk direview, bukan committer otomatis. File untracked tidak punya diff sehingga hanya disebut sebagai ringkasan.
 
-## Konfigurasi mesin ini
+## Konfigurasi (env var, opsional)
 
-Path model/server diatur di konstanta atas file: `BASE_URL`, `MODEL`, `OUT_DIR`, `READ_ROOTS`, `GIT_EXE`. Sesuaikan bila dipakai di mesin lain.
+| Env var | Default |
+|---|---|
+| `GLA_BASE_URL` | `http://127.0.0.1:5001/v1` |
+| `GLA_MODEL` | `D:\AI\models\gguf\Ministral-3-3B-Instruct-2512-Q4_K_M.gguf` |
+| `GLA_OUT_DIR` | `D:\AI\logs\git-assistant` |
+| `GLA_WORKSPACE` | `D:\AI Agent\Opencode\Main-Workspace` |
+| `GLA_READ_ROOTS` | `D:\AI\logs;D:\AI Agent\Opencode\Main-Workspace;D:\AI\tools` |
+| `GLA_GIT_EXE` | `C:\Program Files\Git\cmd\git.exe` |
+
+## Pakai sebagai Skill (OpenCode)
+
+`SKILL.md` di folder ini bisa disalin ke `.opencode/skills/git-log-assistant/`
+sebuah workspace, lalu agen memanggilnya otomatis saat tugas git muncul.

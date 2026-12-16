@@ -24,6 +24,7 @@ Contoh:
 
 import argparse
 import json
+import os
 import subprocess
 import sys
 import urllib.request
@@ -31,18 +32,30 @@ from collections import OrderedDict
 from datetime import datetime
 from pathlib import Path
 
-BASE_URL = "http://127.0.0.1:5001/v1"
-MODEL = "D:\\AI\\models\\gguf\\Ministral-3-3B-Instruct-2512-Q4_K_M.gguf"
-OUT_DIR = Path(r"D:\AI\logs\git-assistant")
-READ_ROOTS = [
-    Path(r"D:\AI\logs"),
-    Path(r"D:\AI Agent\Opencode\Main-Workspace"),
-    Path(r"D:\AI\tools"),
-]
+# Semua nilai dapat di-override lewat env var (GLA_*). Default sesuai mesin ini.
+BASE_URL = os.environ.get("GLA_BASE_URL", "http://127.0.0.1:5001/v1")
+MODEL = os.environ.get(
+    "GLA_MODEL", r"D:\AI\models\gguf\Ministral-3-3B-Instruct-2512-Q4_K_M.gguf"
+)
+OUT_DIR = Path(os.environ.get("GLA_OUT_DIR", r"D:\AI\logs\git-assistant"))
+DEFAULT_WORKSPACE = Path(
+    os.environ.get("GLA_WORKSPACE", r"D:\AI Agent\Opencode\Main-Workspace")
+)
+DEFAULT_READ_ROOTS = os.environ.get(
+    "GLA_READ_ROOTS",
+    ";".join(
+        [
+            r"D:\AI\logs",
+            r"D:\AI Agent\Opencode\Main-Workspace",
+            r"D:\AI\tools",
+        ]
+    ),
+)
+READ_ROOTS = [Path(r) for r in DEFAULT_READ_ROOTS.split(";") if r.strip()]
 MAX_READ_CHARS = 12000
 MAX_DIFF_CHARS = 9000
 MAX_STATUS_LINES = 45
-GIT_EXE = r"C:\Program Files\Git\cmd\git.exe"
+GIT_EXE = os.environ.get("GLA_GIT_EXE", r"C:\Program Files\Git\cmd\git.exe")
 
 SYSTEM = (
     "Kamu asisten git dan log lokal berbahasa Indonesia.\n"
@@ -253,7 +266,7 @@ def tool_write_file(filename: str, content: str):
 def main():
     ap = argparse.ArgumentParser(description="Git & Log Assistant (AI lokal) v1.1")
     ap.add_argument("prompt", nargs="+", help="permintaan dalam Bahasa Indonesia")
-    ap.add_argument("--workspace", default=r"D:\AI Agent\Opencode\Main-Workspace")
+    ap.add_argument("--workspace", default=str(DEFAULT_WORKSPACE))
     ap.add_argument("--scope", default=None,
                     help="batasi operasi git ke subfolder relatif workspace")
     ap.add_argument("--save", action="store_true",
