@@ -58,4 +58,4 @@ Opsi: `--workspace`, `--scope`, `--save`, `--max-turns`.
 Model 3B bisa bertele-tele dan usulan commit-nya bisa meleset; perlakukan hasilnya
 sebagai draft, verifikasi sebelum commit.
 
-Repo publik: https://github.com/jab1e/llm-local-git-log-assistant
+Repo publik: https://github.com/jab1e/git-log-assistant
