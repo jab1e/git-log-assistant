@@ -58,3 +58,27 @@ Model 3B kadang bertele-tele dan usulan commit-nya bisa meleset; posisinya gener
 
 `SKILL.md` di folder ini bisa disalin ke `.opencode/skills/git-log-assistant/`
 sebuah workspace, lalu agen memanggilnya otomatis saat tugas git muncul.
+
+## Pasang ke banyak AI agent sekaligus (installer)
+
+`install_agent_config.py` memasang konfigurasi Git & Log Assistant ke 22 agent
+(OpenCode, Claude Code, Codex CLI, Gemini CLI, Qwen Code, Cursor, Windsurf, Cline,
+Roo Code, Continue, GitHub Copilot, Aider, Zed, Amp, Crush, Warp, JetBrains Junie,
+Kiro, Amazon Q Developer, Goose, OpenHands). Tiga bentuk: skill (`SKILL.md`),
+rule markdown, atau blok snippet di file instruksi repo.
+
+```powershell
+python install_agent_config.py --list
+python install_agent_config.py --agent all --workspace "D:\proyek-saya"
+python install_agent_config.py --agent all --workspace "D:\proyek-saya" --global
+python install_agent_config.py --agent cursor --workspace . --dry-run
+```
+
+Opsi: `--agent` (key, `all`, atau daftar dipisah koma), `--workspace`,
+`--global` (path user-level untuk 12 agent yang mendukung), `--dry-run`,
+`--force` (timpa file skill/rule yang sudah ada). Snippet idempoten: blok
+ditandai `<!-- git-log-assistant:start/end -->` sehingga aman dijalankan ulang.
+
+Catatan jujur: path diverifikasi ke dokumentasi resmi tiap agent (Des 2026).
+Agent yang dokumentasi path global-nya tidak tersedia (Cursor, Windsurf, Cline,
+Continue, Copilot, Amazon Q) sengaja hanya punya path project.
